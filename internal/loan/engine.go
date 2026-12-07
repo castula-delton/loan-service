@@ -9,7 +9,7 @@ import (
 	"github.com/example/loan-service/internal/clock"
 )
 
-// Engine evaluates loan applications against a policy.
+// Engine evaluates loan applications against some policy.
 type Engine struct {
 	Rules  []Rule
 	Clock  clock.Clock
