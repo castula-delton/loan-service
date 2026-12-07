@@ -1,0 +1,13 @@
+Concurrency gap inventory
+=========================
+
+The following shared state is intentionally left without synchronization in the
+starting state. This file documents the missing locks and where they belong.
+
+1. internal/bureau/cache.go
+   - Cache.Get (func (c *Cache) Get) reads c.data (map[string]Score) with no lock.
+   - Cache.Set (func (c *Cache) Set) writes c.data with no lock.
+   - The Cache struct has no sync.Mutex / sync.RWMutex guarding `data`.
+   - Effect: concurrent Evaluate calls race on the map and `go test -race ./...`
+     fails (see internal/loan/load_test.go, TestConcurrentAccess).
+   - Intended fix: add a sync.RWMutex to Cache, RLock in Get, Lock in Set.

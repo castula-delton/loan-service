@@ -1,0 +1,126 @@
+{
+  "components": {
+    "schemas": {
+      "Application": {
+        "properties": {
+          "age": {
+            "type": "integer"
+          },
+          "applicant_id": {
+            "type": "string"
+          },
+          "employment_years": {
+            "type": "integer"
+          },
+          "requested_amount": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "applicant_id",
+          "age",
+          "requested_amount",
+          "employment_years"
+        ],
+        "type": "object"
+      },
+      "Reason": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object"
+      },
+      "Result": {
+        "properties": {
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/Reason"
+            },
+            "type": "array"
+          },
+          "score": {
+            "type": "integer"
+          },
+          "score_source": {
+            "enum": [
+              "live",
+              "cache"
+            ],
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "APPROVED",
+              "DECLINED",
+              "PENDING"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Loan Service API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.0.3",
+  "paths": {
+    "/evaluate": {
+      "post": {
+        "operationId": "evaluateApplication",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Application"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            },
+            "description": "Evaluation result"
+          },
+          "400": {
+            "description": "Invalid request body"
+          },
+          "500": {
+            "description": "Evaluation failed"
+          }
+        }
+      }
+    },
+    "/healthz": {
+      "get": {
+        "operationId": "healthz",
+        "responses": {
+          "200": {
+            "description": "Service is healthy"
+          }
+        }
+      }
+    }
+  }
+}

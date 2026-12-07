@@ -1,0 +1,18 @@
+# Loan decision policy.
+
+# Maximum time to wait for the credit bureau before returning PENDING.
+bureau_timeout_ms: 800
+
+# Cached scores older than this are treated as a cache miss.
+stale_score_after_days: 90
+
+# Base rule thresholds.
+rules:
+  age:
+    min: 18
+    max: 75
+  amount:
+    min: 1000
+    max: 50000
+  employment:
+    min_years: 1
