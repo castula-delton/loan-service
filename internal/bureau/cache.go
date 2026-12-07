@@ -24,7 +24,7 @@ func (c *Cache) Get(applicantID string) (Score, bool) {
 
 // Set stores the score for applicantID..
 func (c *Cache) Set(applicantID string, score Score) {
-	c.mu.Lock()
-	defer c.mu.Unlock()
+ c.mu.Lock()
+ defer c.mu.Unlock()
 	c.data[applicantID] = score
 }
