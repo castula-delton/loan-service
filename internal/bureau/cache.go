@@ -1,4 +1,4 @@
-go package bureau
+package bureau
 import "sync"
 
 // Cache stores credit scores by applicant ID.
