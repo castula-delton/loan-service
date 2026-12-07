@@ -1,4 +1,4 @@
-go package loan
+package loan
 
 import (
 	"context"
