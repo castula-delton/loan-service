@@ -2,6 +2,7 @@ package bureau
 
 import "sync"
 
+
 // Cache stores credit scores by applicant ID.
 //
 // NOTE: This implementation deliberately uses a plain map with no
