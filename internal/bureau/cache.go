@@ -3,9 +3,7 @@ package bureau
 import "sync"
 
 // Cache stores credit scores by applicant ID.
-// NOTE: This implementation deliberately uses a plain map with no
-// synchronization. It is the starting point for the concurrency exercise and
-// is NOT safe for concurrent use. See mutexes.txt at the repository root.
+// It is safe for concurrent use.
 type Cache struct {
 	data map[string]Score
 	mu   sync.Mutex
@@ -15,7 +13,6 @@ type Cache struct {
 func NewCache() *Cache {
 	return &Cache{data: make(map[string]Score)}
 }
-
 
 // Get returns the cached score for applicantID and whether it was found.
 func (c *Cache) Get(applicantID string) (Score, bool) {
