@@ -1,4 +1,4 @@
-package bureau
+go package bureau
 import "sync"
 
 // Cache stores credit scores by applicant ID.
@@ -15,7 +15,7 @@ type Cache struct {
 func NewCache() *Cache {
 	return &Cache{data: make(map[string]Score)}
 }
-}
+
 
 // Get returns the cached score for applicantID and whether it was found.
 func (c *Cache) Get(applicantID string) (Score, bool) {
